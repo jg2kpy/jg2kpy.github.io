@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import { profile, experience, education, skills, projects, events } from '../data/profile';
+---
+<Base title="Résumé — Junior Gutiérrez" description="Professional résumé of Junior Gutiérrez, Software Engineer.">
+  <header class="cv-header wrap"><a href="/">← Back to portfolio</a><a class="button primary" href="/Junior_Gutierrez_CV.pdf" download>Download PDF ↓</a></header>
+  <main id="main" class="cv-content wrap">
+    <div class="eyebrow">Résumé</div>
+    <h1>{profile.fullName}</h1>
+    <p class="hero-role">{profile.role}</p>
+    <div class="cv-meta"><span>{profile.location}</span><a href={'mailto:' + profile.email}>{profile.email}</a><a href={profile.linkedin}>LinkedIn</a><a href={profile.github}>GitHub</a></div>
+    <h2>Professional Summary</h2>
+    <p>Backend engineer with over two years of experience in fintech, developing Java and Spring Boot services and financial integrations. Academic experience in applied AI, recommender systems and evolutionary optimization, alongside technical instruction.</p>
+    <h2>Experience</h2>
+    {experience.map(item => <article><h3>{item.title}</h3><p class="organization">{item.organization} · {item.date}</p><p>{item.description}</p>{item.details.length > 0 && <ul>{item.details.map(detail => <li>{detail}</li>)}</ul>}{item.link && <a href={item.link}>Course recordings </a>}</article>)}
+    <h2>Education</h2>
+    {education.map(item => <article><h3>{item.title}</h3><p class="organization">{item.organization} · {item.date}</p><p>{item.description}</p></article>)}
+    <h2>Research & academic activities</h2>
+    <p><strong>Undergraduate thesis:</strong> Design and Implementation of a Hybrid Recommender System Based on Collaborative, Evolutionary, and Content-Based Techniques. <a href={profile.thesis}>Implementation</a>.</p>
+    <ul>{events.map(event => <li>{event.date} — {event.title}. {event.description}</li>)}</ul>
+    <h2>Technical skills</h2>
+    {skills.map(group => <p><strong>{group.title}:</strong> {group.items.join(', ')}</p>)}
+    <p><strong>Languages:</strong> Spanish (native), English (advanced).</p>
+    <h2>Selected projects</h2>
+    {projects.slice(0,3).map(project => <p><strong>{project.title}</strong> — {project.description} {project.href && <a href={project.href}>Source </a>}</p>)}
+  </main>
+</Base>
