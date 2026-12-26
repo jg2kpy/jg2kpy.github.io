@@ -11,6 +11,6 @@ const { items, class: extraClass, label } = Astro.props;
 <div class:list={['tags', extraClass]} role={label ? "group" : undefined} aria-label={label}>
   {items.map(item => {
     const icon = techIcons[item];
-    return <span class="tech-tag">{icon && <Icon name={icon.name} brand={icon.brand} size="sm" />}{item}</span>;
+    return <span class="tech-tag">{icon && <span class="tag-icon"><Icon name={icon.name} brand={icon.brand} size="sm" /></span>}<span class="tag-label">{item}</span></span>;
   })}
 </div>
