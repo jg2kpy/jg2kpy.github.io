@@ -46,3 +46,7 @@ gh pr create --base main --head redesign/astro-portfolio --title "Rebuild person
 ```
 
 Review the diff and the PR validation before merging. Do not change the Pages source or domain during review.
+
+## Icon credits
+
+Technology logos from [Devicon](https://devicon.dev/) v2.18.0 (MIT); UI icons from [Lucide](https://lucide.dev/) v1.96.0 (ISC). The selected icons are bundled into a local SVG sprite; no third-party icon requests are needed. See `licenses/`.

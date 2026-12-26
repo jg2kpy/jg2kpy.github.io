@@ -1,0 +1,10 @@
+---
+interface Props {
+  name: string;
+  brand?: boolean;
+  size?: 'sm' | 'md' | 'lg';
+}
+const { name, brand = false, size = 'md' } = Astro.props;
+const href = '#icon-' + (brand ? 'brand-' : 'ui-') + name;
+---
+<svg class:list={['icon', 'icon-' + size, brand && 'icon-brand', brand && 'brand-' + name]} aria-hidden="true" focusable="false" width="20" height="20"><use href={href} /></svg>
