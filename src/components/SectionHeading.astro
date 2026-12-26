@@ -1,8 +1,9 @@
 ---
-interface Props { eyebrow: string; title: string; id?: string; }
-const { eyebrow, title, id } = Astro.props;
+import Icon from './Icon.astro';
+interface Props { eyebrow: string; title: string; id?: string; icon?: string; }
+const { eyebrow, title, id, icon } = Astro.props;
 ---
 <div class="section-heading">
   <span class="eyebrow">{eyebrow}</span>
-  <h2 id={id}>{title}</h2>
+  <h2 id={id}>{icon && <Icon name={icon} size="lg" />}{title}</h2>
 </div>
