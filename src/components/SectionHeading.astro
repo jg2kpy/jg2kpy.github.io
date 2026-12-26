@@ -5,5 +5,5 @@ const { eyebrow, title, id, icon } = Astro.props;
 ---
 <div class="section-heading">
   <span class="eyebrow">{eyebrow}</span>
-  <h2 id={id}>{icon && <Icon name={icon} size="lg" />}{title}</h2>
+  <h2 id={id}>{icon && <Icon name={icon} size="lg" />}<span>{title}</span></h2>
 </div>
